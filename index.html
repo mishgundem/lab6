@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #e0e0e0;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+
+        nav ul {
+        
+            list-style: none;
+            padding: 0;
+            margin: 0 0 30px 0;
+            width: 280px;
+            background: #f4f4f4;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        nav ul li {
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            cursor: pointer;
+            border-bottom: 1px solid #ddd;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+      
+        nav ul li:hover {
+            background: #e0e0e0;
+        }
+
+    
+        .pop-icon {
+            font-size: 24px;
+            width: 32px;
+            text-align: center;
+            display: inline-block;
+        }
+        .hide {
+            visibility: hidden;
+        }
+
+        .film-area {
+            text-align: center;
+            padding: 20px;
+            background: #fafafa;
+            border-radius: 12px;
+            border: 1px solid #ccc;
+            min-height: 450px;
+        }
+
+        .film-img {
+            max-width: 100%;
+            max-height: 350px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            transition: opacity 0.5s;
+        }
+
+        .film-title {
+            font-size: 22px;
+            margin-top: 15px;
+            color: #222;
+            font-weight: bold;
+        }
+
+        .info {
+            margin-top: 10px;
+            color: #555;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 8px 20px;
+            background: #333;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>🍿 Культовые фильмы</h2>
+    
+    <nav>
+        <ul>
+            <li data-film="fightclub" 
+                onclick="onMenuItemClick(this)" 
+                onmouseover="showPopcorn(this)" 
+                onmouseout="hidePopcorn(this)">
+                <span class="pop-icon hide">🍿</span>
+                Бойцовский клуб
+            </li>
+            <li data-film="matrix" 
+                onclick="onMenuItemClick(this)" 
+                onmouseover="showPopcorn(this)" 
+                onmouseout="hidePopcorn(this)">
+                <span class="pop-icon hide">🍿</span>
+                Матрица
+            </li>
+            <li data-film="pulpfiction" 
+                onclick="onMenuItemClick(this)" 
+                onmouseover="showPopcorn(this)" 
+                onmouseout="hidePopcorn(this)">
+                <span class="pop-icon hide">🍿</span>
+                Криминальное чтиво
+            </li>
+            <li data-film="forrest" 
+                onclick="onMenuItemClick(this)" 
+                onmouseover="showPopcorn(this)" 
+                onmouseout="hidePopcorn(this)">
+                <span class="pop-icon hide">🍿</span>
+                Форрест Гамп
+            </li>
+            <li data-film="interst" 
+                onclick="onMenuItemClick(this)" 
+                onmouseover="showPopcorn(this)" 
+                onmouseout="hidePopcorn(this)">
+                <span class="pop-icon hide">🍿</span>
+                Интерстеллар
+            </li>
+        </ul>
+    </nav>
+
+    <div class="film-area" id="filmArea">
+        <img id="filmImg" class="film-img" src="" alt="Кадр из фильма">
+        <div id="filmTitle" class="film-title"></div>
+        <div id="filmInfo" class="info"></div>
+        <button id="toggleBtn" onclick="toggleImageVisibility()">Спрятать изображение</button>
+    </div>
+</div>
+
+<script>
+
+    const filmsData = {
+        fightclub: {
+            title: "Бойцовский клуб",
+            img: "film1.jpg",
+            desc: "1999, реж. Дэвид Финчер | Эдвард Нортон, Брэд Питт"
+        },
+        matrix: {
+            title: "Матрица",
+            img: "film2.jpg",
+            desc: "1999, реж. Лана и Лилли Вачовски | Киану Ривз, Лоренс Фишборн"
+        },
+        pulpfiction: {
+            title: "Криминальное чтиво",
+            img: "film3.jpg",
+            desc: "1994, реж. Квентин Тарантино | Джон Траволта, Ума Турман"
+        },
+        forrest: {
+            title: "Форрест Гамп",
+            img: "film4.jpg",
+            desc: "1994, реж. Роберт Земекис | Том Хэнкс, Робин Райт"
+        },
+        interst: {
+            title: "Интерстеллар",
+            img: "film5.jpg",
+            desc: "2014, реж. Кристофер Нолан | Мэттью МакКонахи, Энн Хэтэуэй"
+        }
+    };
+
+
+    let currentFilm = "fightclub";  
+    let isVisible = true;           
+
+
+    const filmImg = document.getElementById("filmImg");
+    const filmTitle = document.getElementById("filmTitle");
+    const filmInfo = document.getElementById("filmInfo");
+
+    function updateFilmContent(filmKey) {
+        const data = filmsData[filmKey];
+        if (data) {
+            filmTitle.innerText = data.title;
+            filmInfo.innerText = data.desc;
+            filmImg.src = data.img;
+            filmImg.style.opacity = isVisible ? "1" : "0";
+        }
+    }
+
+
+    function toggleImageVisibility() {
+        if (isVisible) {
+            
+            filmImg.style.opacity = "0";
+            isVisible = false;
+            document.getElementById("toggleBtn").innerText = "Показать изображение";
+        } else {
+            
+            filmImg.style.opacity = "1";
+            isVisible = true;
+            document.getElementById("toggleBtn").innerText = "Спрятать изображение";
+        }
+    }
+
+    function onMenuItemClick(liElement) {
+        const filmKey = liElement.getAttribute("data-film");
+        
+        if (filmKey && filmsData[filmKey]) {
+            currentFilm = filmKey;
+            
+            if (!isVisible) {
+                filmImg.style.opacity = "1";
+                isVisible = true;
+                document.getElementById("toggleBtn").innerText = "Спрятать изображение";
+            }
+            
+            updateFilmContent(currentFilm);
+        }
+    }
+
+    function showPopcorn(liElement) {
+        const popcornSpan = liElement.querySelector(".pop-icon");
+        if (popcornSpan) {
+            popcornSpan.classList.remove("hide");
+        }
+    }
+    
+    function hidePopcorn(liElement) {
+        const popcornSpan = liElement.querySelector(".pop-icon");
+        if (popcornSpan) {
+            popcornSpan.classList.add("hide");
+        }
+    }
+
+    updateFilmContent("fightclub");
+    filmImg.style.opacity = "1";
+    isVisible = true;
+</script>
+</body>
+</html>
